@@ -62,16 +62,26 @@ class EmailSender:
         # 发送邮件
         try:
             # 连接SMTP服务器
-            if self.smtp_config.use_tls:
+            port = self.smtp_config.port
+
+            # 端口465使用SSL直接连接
+            if port == 465:
+                server = smtplib.SMTP_SSL(
+                    self.smtp_config.server,
+                    port
+                )
+            # 端口25或587使用STARTTLS
+            elif self.smtp_config.use_tls:
                 server = smtplib.SMTP(
                     self.smtp_config.server,
-                    self.smtp_config.port
+                    port
                 )
                 server.starttls()
+            # 其他情况使用SSL
             else:
                 server = smtplib.SMTP_SSL(
                     self.smtp_config.server,
-                    self.smtp_config.port
+                    port
                 )
 
             # 登录

@@ -114,6 +114,21 @@
             font-size: 15px;
             line-height: 1.5;
         }
+        .repo-detailed-intro {
+            background-color: #fff;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #24292e;
+        }
+        .intro-label {
+            font-weight: 600;
+            color: #0366d6;
+            margin-right: 6px;
+        }
         .repo-meta {
             display: flex;
             flex-wrap: wrap;
@@ -233,6 +248,11 @@
                 </div>
 
                 <div class="repo-description">{{ repo.description }}</div>
+
+                <div class="repo-detailed-intro">
+                    <span class="intro-label">📝 详细介绍：</span>
+                    {{ repo.detailed_intro }}
+                </div>
 
                 <div class="repo-meta">
                     <div class="meta-item">
