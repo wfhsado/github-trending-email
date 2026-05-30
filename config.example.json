@@ -1,0 +1,23 @@
+{
+  "smtp": {
+    "server": "smtp.example.com",
+    "port": 587,
+    "username": "your-email@example.com",
+    "password": "your-password",
+    "use_tls": true
+  },
+  "email": {
+    "sender": "your-email@example.com",
+    "receiver": "receiver@example.com",
+    "subject_prefix": "GitHub开源项目周报"
+  },
+  "github": {
+    "token": "your-github-token",
+    "language": "",
+    "since": "weekly"
+  },
+  "report": {
+    "top_n": 10,
+    "include_stats": true
+  }
+}
